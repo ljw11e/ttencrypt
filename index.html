@@ -1,1 +1,22 @@
-111
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>encrypt</title></head>
+<body>
+<script src="./min.js"></script>
+<script>
+(function(){
+    const p = new URLSearchParams(location.search);
+    const url = p.get("url");
+    const res = { url: url || null, encrypted: null, error: null };
+    if(!url) res.error = "Missing url parameter";
+    else {
+        try { res.encrypted = encrypt(url, "hello"); }
+        catch(e) { res.error = e.message; }
+    }
+    document.open("text/plain");
+    document.write(JSON.stringify(res));
+    document.close();
+})();
+</script>
+</body>
+</html>
